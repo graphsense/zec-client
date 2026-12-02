@@ -3,6 +3,28 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [26.12.0] - 2026-12-02
+### Changed
+- bump to zebra 7.2.0 (security and performance release; no state format change or config
+  migration listed, so no resync)
+  - **short support window again**: this release warns from ~13 December 2026 (block 3,670,904)
+    and halts around 17 December 2026 (block ~3,684,728); the next bump must be deployed before then.
+    7.1.0 warns from ~3 December and halts around 10 December
+  - transparent scripts are now verified by the Rust `zcash_script` interpreter instead of
+    zcashd's C++ interpreter
+  - faster Orchard/Sapling proof verification, note commitment tree updates and block decoding
+  - mempool minimum relay fee lowered to 400 zatoshis per logical action (800 per transaction)
+  - new optional settings, all off by default and not used in our config: static RPC credentials
+    (`rpc.rpc_user`), JSON logs (`tracing.log_format`), compact block relay
+    (`network.compact_block_relay`)
+  - `getblockchaininfo` and verbose `getblock` gain `nsmValueBalance`; verbose `getblock` now omits
+    `valueDelta`/`valueDeltaZat` when the parent's balances are missing (e.g. during a reorg)
+  - breaking only for OpenTelemetry users: `OTEL_TRACES_SAMPLER_ARG` is now a ratio (not used here)
+  - Prometheus metric label changes (`zcash.net.peers.missing_services`, `zcash.net.peers.initial`)
+  - fixes initial sync stalling on pruned Zakura peers (mainnet syncs from genesis were ~50% slower)
+  - security: GHSA-65g4-c4v4-9rfq and GHSA-g9wm-xjq3-x3c2 (peers stalling sync on a block),
+    GHSA-64rh-c68m-hq57 (stack overflow from many invalid Orchard/Ironwood proofs)
+
 ## [26.11.0] - 2026-11-17
 ### Changed
 - bump to zebra 7.1.0 (security release fixing ten advisories; no consensus changes, state format
