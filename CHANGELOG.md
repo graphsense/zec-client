@@ -3,6 +3,23 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [26.12.1] - 2026-12-15
+### Changed
+- bump to zebra 8.0.0 (network upgrade release)
+  - **Mainnet NU8 activates at block 3,685,000**: nodes on 7.x stop following Mainnet there
+    (7.2.0 halts earlier anyway, around block 3,684,728 on 17 December 2026)
+  - **one-way state migration v29 -> v30**: back up `state/v29` under the cache dir before the
+    first start if a rollback to 7.2.0 must stay possible
+  - from NU8, V7 transactions can carry new RPC fields: `pqvin`/`pqvout` (post-quantum
+    transparent inputs and outputs), `valuePoolDeltas`, and a transaction-level `coinbase`
+    object on V7 coinbase transactions, which have no transparent coinbase input
+  - support window: warns from ~5 January 2027 (block 3,752,931), halts around
+    12 January 2027 (block 3,777,123); the next bump must be deployed before then
+  - security: fixes a denial of service via very long address strings in address RPCs
+    (GHSA-7vxv-9632-vrcj)
+  - new optional settings, not used in our config: `consensus.shielded_pool_freeze_heights`;
+    new RPC `preciousblock`
+
 ## [26.12.0] - 2026-12-02
 ### Changed
 - bump to zebra 7.2.0 (security and performance release; no state format change or config
