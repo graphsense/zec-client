@@ -3,6 +3,16 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [26.12.2] - 2026-12-17
+### Changed
+- bump to zebra 8.0.1 (patch release, drop-in from 8.0.0: same v30 state and config)
+  - more reliable reconnection at startup or after losing all peers: configured seed
+    peers first, then built-in DNS results and cached peers
+  - the peer cache keeps up to 75 outbound peers that replied in the last three hours
+  - end-of-support messages name the last supported Mainnet block; the support window
+    is unchanged (warns from block 3,752,931, ~5 January 2027; halts after block
+    3,777,123, ~12 January 2027)
+
 ## [26.12.1] - 2026-12-15
 ### Changed
 - bump to zebra 8.0.0 (network upgrade release)
