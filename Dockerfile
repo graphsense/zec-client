@@ -8,8 +8,11 @@ LABEL org.opencontainers.image.source="https://github.com/graphsense/zec-client"
 
 ENV TZ=UTC
 RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && \
-    echo $TZ > /etc/timezone && \
-    apt-get update
+    echo $TZ > /etc/timezone
+# Security updates of the base image's Debian packages
+RUN apt-get update && \
+    apt-get upgrade -y --no-install-recommends && \
+    rm -rf /var/lib/apt/lists/*
 ARG UID=10000
 
 ADD docker/zebrad-config.toml /opt/graphsense/zebrad-config.toml

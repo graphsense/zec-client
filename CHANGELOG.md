@@ -3,6 +3,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [26.12.3] - 2026-12-21
+### Changed
+- rebuilt on zebra 8.0.1 with the current Debian security updates (perl, openssl, util-linux and
+  others); same `zebrad` binary, state and config as 26.12.2. The support window is unchanged:
+  halts after block 3,777,123, ~12 January 2027
+
 ## [26.12.2] - 2026-12-17
 ### Changed
 - bump to zebra 8.0.1 (patch release, drop-in from 8.0.0: same v30 state and config)
